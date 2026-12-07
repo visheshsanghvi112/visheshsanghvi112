@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="22" viewBox="0 0 860 22" role="presentation">
+  <defs>
+    <linearGradient id="divGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#39FF14" stop-opacity="0" />
+      <stop offset="20%" stop-color="#39FF14" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#39FF14" stop-opacity="1" />
+      <stop offset="80%" stop-color="#39FF14" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#39FF14" stop-opacity="0" />
+    </linearGradient>
+    <style>
+      .pulse {
+        animation: pulseNode 2.6s ease-in-out infinite;
+      }
+      @keyframes pulseNode {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.4; }
+      }
+    </style>
+  </defs>
+  <line x1="20" y1="11" x2="840" y2="11" stroke="url(#divGrad)" stroke-width="1.5" />
+  <polygon points="430,4 437,11 430,18 423,11" fill="#0d1117" stroke="#39FF14" stroke-width="1.5" class="pulse" />
+  <circle cx="430" cy="11" r="2.2" fill="#39FF14" class="pulse" />
+</svg>

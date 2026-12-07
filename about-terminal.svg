@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="390" viewBox="0 0 860 390" role="img" aria-label="vishesh@portfolio terminal about me">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1016" />
+      <stop offset="55%" stop-color="#0d1117" />
+      <stop offset="100%" stop-color="#0a160f" />
+    </linearGradient>
+    <linearGradient id="borderGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#39FF14" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#22c55e" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#39FF14" stop-opacity="0.7" />
+    </linearGradient>
+    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#39FF14" stop-opacity="0" />
+      <stop offset="50%" stop-color="#39FF14" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#39FF14" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#39FF14" />
+      <stop offset="100%" stop-color="#00d4aa" />
+    </linearGradient>
+    <clipPath id="termClip">
+      <rect x="2" y="2" width="856" height="386" rx="12" />
+    </clipPath>
+    <style>
+      .mono {
+        font-family: 'SF Mono', 'Fira Code', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+      }
+      .title {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      }
+      .prompt-user { fill: #39FF14; font-weight: 700; }
+      .prompt-sep  { fill: #8b949e; }
+      .prompt-path { fill: #58a6ff; font-weight: 700; }
+      .prompt-cmd  { fill: #f0f6fc; font-weight: 600; }
+      .body-text   { fill: #d0d7de; font-size: 13.2px; }
+      .spec-key    { fill: #39FF14; font-size: 11.5px; font-weight: 700; }
+      .spec-val    { fill: #c9d1d9; font-size: 11.5px; }
+      .tag-text    { fill: #39FF14; font-size: 11px; font-weight: 600; }
+      .cursor {
+        animation: blink 1.05s step-end infinite;
+      }
+      .pulse-dot {
+        animation: pulse 2.2s ease-in-out infinite;
+      }
+      .scanline {
+        animation: scan 8s linear infinite;
+      }
+      @keyframes blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @keyframes scan {
+        0% { transform: translateY(-40px); }
+        100% { transform: translateY(420px); }
+      }
+    </style>
+  </defs>
+
+  <!-- Outer Window Frame -->
+  <rect x="2" y="2" width="856" height="386" rx="12" fill="url(#bgGrad)" stroke="url(#borderGlow)" stroke-width="1.5" />
+
+  <!-- Subtle Grid Texture & Animated Scanline inside clip -->
+  <g clip-path="url(#termClip)">
+    <rect class="scanline" x="0" y="0" width="860" height="34" fill="url(#scanGrad)" />
+    <!-- Top Window Bar -->
+    <rect x="2" y="2" width="856" height="38" fill="#121821" />
+    <line x1="2" y1="40" x2="858" y2="40" stroke="#39FF14" stroke-opacity="0.22" stroke-width="1" />
+  </g>
+
+  <!-- Corner HUD Accents (hugging rx=12 corners) -->
+  <path d="M2 22 L2 14 A12 12 0 0 1 14 2 L24 2" fill="none" stroke="#39FF14" stroke-width="2" stroke-linecap="round" />
+  <path d="M836 2 L846 2 A12 12 0 0 1 858 14 L858 22" fill="none" stroke="#39FF14" stroke-width="2" stroke-linecap="round" />
+  <path d="M2 368 L2 376 A12 12 0 0 0 14 388 L24 388" fill="none" stroke="#39FF14" stroke-width="2" stroke-linecap="round" />
+  <path d="M858 368 L858 376 A12 12 0 0 1 846 388 L836 388" fill="none" stroke="#39FF14" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Traffic Light Dots -->
+  <circle cx="24" cy="21" r="6" fill="#ff5f56" />
+  <circle cx="44" cy="21" r="6" fill="#ffbd2e" />
+  <circle cx="64" cy="21" r="6" fill="#27c93f" />
+
+  <!-- Terminal Tab Title -->
+  <text x="430" y="25" text-anchor="middle" class="mono" font-size="12.5" fill="#8b949e">
+    zsh — vishesh@portfolio: ~/about.me
+  </text>
+
+  <!-- Live Status Pill in Title Bar -->
+  <rect x="708" y="10" width="134" height="22" rx="11" fill="#0d1117" stroke="#39FF14" stroke-opacity="0.45" stroke-width="1" />
+  <circle cx="723" cy="21" r="4" fill="#39FF14" class="pulse-dot" />
+  <text x="734" y="25" class="mono" font-size="10.5" font-weight="600" fill="#39FF14">2AM BUILD MODE</text>
+
+  <!-- LEFT PANE: Neofetch / Telemetry Column -->
+  <g class="l1">
+    <!-- Hex Monogram VS -->
+    <polygon points="145,58 182,79 182,121 145,142 108,121 108,79" fill="#0d1a12" stroke="url(#hexGrad)" stroke-width="2" />
+    <polygon points="145,65 176,83 176,117 145,135 114,117 114,83" fill="none" stroke="#39FF14" stroke-opacity="0.25" stroke-width="1" />
+    <text x="145" y="108" text-anchor="middle" class="mono" font-size="25" font-weight="800" fill="#39FF14" letter-spacing="1">VS</text>
+    <text x="145" y="160" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#f0f6fc">vishesh@portfolio</text>
+    <line x1="48" y1="170" x2="242" y2="170" stroke="#30363d" stroke-width="1" />
+  </g>
+
+  <!-- System Specs -->
+  <g class="l2">
+    <text x="26" y="194" class="mono spec-key">DEGREE</text>
+    <text x="86" y="194" class="mono spec-val">MSc Big Data</text>
+
+    <text x="26" y="218" class="mono spec-key">FOCUS</text>
+    <text x="86" y="218" class="mono spec-val">Full-Stack • AI</text>
+
+    <text x="26" y="242" class="mono spec-key">CLOUD</text>
+    <text x="86" y="242" class="mono spec-val">AWS • Azure • GCP</text>
+
+    <text x="26" y="266" class="mono spec-key">CORE</text>
+    <text x="86" y="266" class="mono spec-val">Py • TS • FastAPI</text>
+
+    <text x="26" y="290" class="mono spec-key">SCALE</text>
+    <text x="86" y="290" class="mono spec-val">500+ ERP Clients</text>
+
+    <text x="26" y="314" class="mono spec-key">SHELL</text>
+    <text x="86" y="314" class="mono spec-val">zsh + Docker</text>
+  </g>
+
+  <!-- Color Swatch Bar (Classic Neofetch Touch) -->
+  <g class="l3">
+    <rect x="26"  y="336" width="22" height="10" rx="2" fill="#0d1117" stroke="#30363d" stroke-width="0.8" />
+    <rect x="52"  y="336" width="22" height="10" rx="2" fill="#39FF14" />
+    <rect x="78"  y="336" width="22" height="10" rx="2" fill="#22c55e" />
+    <rect x="104" y="336" width="22" height="10" rx="2" fill="#00d4aa" />
+    <rect x="130" y="336" width="22" height="10" rx="2" fill="#58a6ff" />
+    <rect x="156" y="336" width="22" height="10" rx="2" fill="#ffbd2e" />
+    <rect x="182" y="336" width="22" height="10" rx="2" fill="#ff5f56" />
+    <rect x="208" y="336" width="22" height="10" rx="2" fill="#f0f6fc" />
+  </g>
+
+  <!-- Pane Vertical Divider -->
+  <line x1="268" y1="54" x2="268" y2="368" stroke="#39FF14" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 4" />
+
+  <!-- RIGHT PANE: cat ./about.me -->
+  <g class="l1">
+    <text x="292" y="74" class="mono" font-size="13.5">
+      <tspan class="prompt-user">vishesh@portfolio</tspan><tspan class="prompt-sep">:</tspan><tspan class="prompt-path">~</tspan><tspan class="prompt-cmd">$ cat ./about.me</tspan>
+    </text>
+  </g>
+
+  <g class="l2">
+    <text x="292" y="106" class="mono body-text">Hey, I'm Vishesh — a tech storyteller who turns</text>
+    <text x="292" y="126" class="mono body-text">complex systems into seamless experiences.</text>
+    <text x="292" y="152" class="mono body-text">With a passion for clean architecture, scalable cloud,</text>
+    <text x="292" y="172" class="mono body-text">and intelligent data workflows, I engineer end-to-end</text>
+    <text x="292" y="192" class="mono body-text">ecosystems that actually deliver impact.</text>
+  </g>
+
+  <!-- Highlight Role Chips -->
+  <g class="l3">
+    <rect x="292" y="214" width="126" height="24" rx="5" fill="#102415" stroke="#39FF14" stroke-opacity="0.45" stroke-width="1" />
+    <text x="355" y="230" text-anchor="middle" class="mono tag-text">MSc Big Data</text>
+
+    <rect x="426" y="214" width="132" height="24" rx="5" fill="#102415" stroke="#39FF14" stroke-opacity="0.45" stroke-width="1" />
+    <text x="492" y="230" text-anchor="middle" class="mono tag-text">Full-Stack Dev</text>
+
+    <rect x="566" y="214" width="132" height="24" rx="5" fill="#102415" stroke="#39FF14" stroke-opacity="0.45" stroke-width="1" />
+    <text x="632" y="230" text-anchor="middle" class="mono tag-text">DevOps &amp; Infra</text>
+
+    <rect x="706" y="214" width="114" height="24" rx="5" fill="#102415" stroke="#39FF14" stroke-opacity="0.45" stroke-width="1" />
+    <text x="763" y="230" text-anchor="middle" class="mono tag-text">AI Explorer</text>
+  </g>
+
+  <g class="l4">
+    <text x="292" y="266" class="mono body-text">Whether it's writing APIs at 2AM, deploying models on</text>
+    <text x="292" y="286" class="mono body-text">the fly, or architecting ERP solutions from scratch —</text>
+    <text x="292" y="306" class="mono body-text">I'm always hands-on, always learning, always building.</text>
+  </g>
+
+  <!-- Interactive Closing Prompt + Blinking Cursor -->
+  <g class="l5">
+    <text x="292" y="348" class="mono" font-size="13.5">
+      <tspan class="prompt-user">vishesh@portfolio</tspan><tspan class="prompt-sep">:</tspan><tspan class="prompt-path">~</tspan><tspan class="prompt-cmd">$ </tspan>
+    </text>
+    <rect x="466" y="335" width="9" height="16" rx="1" fill="#39FF14" class="cursor" />
+  </g>
+</svg>
